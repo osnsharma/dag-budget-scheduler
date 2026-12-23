@@ -1,0 +1,84 @@
+{
+  "tasks": [
+    {
+      "id": "plan",
+      "cost": 3,
+      "deps": []
+    },
+    {
+      "id": "retrieve-docs",
+      "cost": 4,
+      "deps": [
+        "plan"
+      ]
+    },
+    {
+      "id": "retrieve-web",
+      "cost": 4,
+      "deps": [
+        "plan"
+      ]
+    },
+    {
+      "id": "analyse-a",
+      "cost": 6,
+      "deps": [
+        "retrieve-docs"
+      ]
+    },
+    {
+      "id": "analyse-b",
+      "cost": 5,
+      "deps": [
+        "retrieve-docs"
+      ]
+    },
+    {
+      "id": "analyse-c",
+      "cost": 5,
+      "deps": [
+        "retrieve-web"
+      ]
+    },
+    {
+      "id": "merge",
+      "cost": 3,
+      "deps": [
+        "analyse-a",
+        "analyse-b",
+        "analyse-c"
+      ]
+    },
+    {
+      "id": "write",
+      "cost": 5,
+      "deps": [
+        "merge"
+      ]
+    },
+    {
+      "id": "verify",
+      "cost": 2,
+      "deps": [
+        "write"
+      ]
+    },
+    {
+      "id": "publish",
+      "cost": 1,
+      "deps": [
+        "verify"
+      ]
+    },
+    {
+      "id": "deep-dive",
+      "cost": 12,
+      "deps": [
+        "merge"
+      ]
+    }
+  ],
+  "required": [
+    "publish"
+  ]
+}
